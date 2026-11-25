@@ -15,3 +15,13 @@ kaynakla eşleştirerek bilgilendirme yapan prototip.
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+
+## Yol Haritası
+- [x] Kurulum ve repo yapısı
+- [ ] Veri seti toplama
+- [ ] Baseline OCR
+- [ ] Görüntü ön işleme (OpenCV)
+- [ ] Önce/sonra ölçümü (CER, WER)
+- [ ] İlaç eşleştirme (fuzzy matching)
+- [ ] Streamlit arayüzü
+- [ ] Final rapor ve sunum
