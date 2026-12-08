@@ -1,0 +1,16 @@
+﻿file,drug_id,condition,expected,score,ocr_text
+ilac01_angle.jpg,ilac01,angle,DroFlu Cold,63.6,Bilgilendirme medyası için kodu okutunuz ' DroFlu « 200mg/30 me Tabiet İbuprofen Psödoefedrin hidroklorür AOTTIS ilablet: q MA | Dikkatli olun Kullanma talimatını okumadan araç kullanmayın
+ilac01_blur.jpg,ilac01,blur,DroFlu Cold,100.0,Bilgilendirme medyası Eli w için kodu okutunuz. : DroFlu Cold 200 mg/30 mg Tablet İbuprofen Psödoefedrin hidroklorür 2 0ablet E) Drogsan | | | = i gr Ya OO |
+ilac01_dim.jpg,ilac01,dim,DroFlu Cold,90.9,Bilgilendirme medyası DroFlu Colc | “ 200mg/30mg Tablet
+ilac01_glare.jpg,ilac01,glare,DroFlu Cold,36.4,"~ NN . - an AN e, - Bilgilendirme edyası © için kodu okutunuz. #2 Drogsan A m DR"
+ilac01_ideal.jpg,ilac01,ideal,DroFlu Cold,100.0,için kodu okutunuz. “DroFlu Cold | 200mg/30mg Tablet İbuprofen 2. Olablet Psödoefedrin hidroklorür od ö Bilgilendirme medyası ja] is a ww
+ilac02_angle.jpg,ilac02,angle,Gyno Ferro Sanol,41.7,"yno 100 mg/0,5 mg/2,5 mcg kapsül i co e Demir (1)-glisin-sulfat alajında saklayınız."
+ilac02_blur.jpg,ilac02,blur,Gyno Ferro Sanol,100.0,"ol gyno ferro sanol 00 mg /0,5 mg/2,5 mc kapsül Demir (II)-glis n-sülfat-kompleksi / Folik asit /Vitamin Bin"
+ilac02_dim.jpg,ilac02,dim,Gyno Ferro Sanol,30.8,Dd asit al in & 12 asit
+ilac02_glare.jpg,ilac02,glare,Gyno Ferro Sanol,0.0,
+ilac02_ideal.jpg,ilac02,ideal,Gyno Ferro Sanol,33.3,<SI lfat-komplel in-sü IS
+ilac03_angle.jpg,ilac03,angle,Parol,57.1,Ol soo mg Tablet Bİ Za la İN EL Dar N WE 699717 0093
+ilac03_blur.jpg,ilac03,blur,Parol,80.0,30 tablet Par ol 500 mg Tablet Parasetamol
+ilac03_dim.jpg,ilac03,dim,Parol,33.3,ATABAY |
+ilac03_glare.jpg,ilac03,glare,Parol,60.0,Vw Parasetamol ATABAY ee
+ilac03_ideal.jpg,ilac03,ideal,Parol,40.0,30 tablet
