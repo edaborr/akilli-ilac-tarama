@@ -5,7 +5,16 @@ import pandas as pd
 import pytesseract
 from rapidfuzz import fuzz
 
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+import shutil
+
+tesseract_path = shutil.which("tesseract")
+
+if tesseract_path:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
+else:
+    raise RuntimeError(
+        "Tesseract bulunamadı. Lütfen Tesseract OCR kurulumunu kontrol edin."
+    )
 
 RAW_DIR = Path("data/raw")
 TRUTH_CSV = Path("data/ground_truth.csv")
