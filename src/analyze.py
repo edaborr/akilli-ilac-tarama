@@ -10,8 +10,7 @@ from src.matching import load_drugs, match_drug
 from src.preprocess import preprocess_image
 
 
-tesseract_path = shutil.which("tesseract")
-
+tesseract_path = shutil.which("tesseract") or shutil.which(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
 if tesseract_path:
     pytesseract.pytesseract.tesseract_cmd = tesseract_path
 else:
