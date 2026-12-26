@@ -194,7 +194,7 @@ header[data-testid="stHeader"] {
 }
 
 /* Genel kart tasarımı */
-
+.st-key-bilgi,
 .st-key-photo,
 .st-key-namebox,
 .st-key-activebox,
@@ -912,6 +912,33 @@ def goster(data):
             + " · 100 üzerinden"
         )
 
+        # -------------------------------------------------
+    # İLAÇ BİLGİ KARTI
+    # -------------------------------------------------
+
+    with st.container(key="bilgi"):
+
+        if data["uygun"]:
+
+            st.markdown("**Ne için kullanılır?**")
+            st.write(str(sonuc.get("usage_area") or "Bilgi bulunamadı."))
+
+            uyarilar = sonuc.get("warnings") or []
+
+            if isinstance(uyarilar, str):
+                uyarilar = [uyarilar]
+
+            for uyari in uyarilar:
+                st.warning(str(uyari))
+
+        else:
+
+            st.warning(
+                "İlaç güvenle doğrulanamadı. Lütfen kutuyu kontrol edin "
+                "veya eczacınıza danışın."
+            )
+
+
     # =================================================
     # 10. GÖRÜNTÜ İYİLEŞTİRME AŞAMALARI
     # =================================================
@@ -1218,27 +1245,7 @@ def goster(data):
                 f"{data['olcum'][1][1]:.2f}"
             )
 
-        if data["uygun"]:
-
-            st.divider()
-
-            st.write("**Kullanım alanı**")
-
-            st.text(
-
-                str(
-
-                    sonuc.get("usage_area")
-
-                    or "Bilgi bulunamadı."
-                )
-            )
-
-            st.write("**Uyarılar**")
-
-            for uyari in sonuc.get("warnings") or []:
-
-                st.text(str(uyari))
+        
 
 
 # =====================================================
