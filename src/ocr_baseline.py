@@ -7,8 +7,7 @@ from rapidfuzz import fuzz
 
 import shutil
 
-tesseract_path = shutil.which("tesseract")
-
+tesseract_path = shutil.which("tesseract") or shutil.which(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
 if tesseract_path:
     pytesseract.pytesseract.tesseract_cmd = tesseract_path
 else:
