@@ -194,6 +194,7 @@ header[data-testid="stHeader"] {
 }
 
 /* Genel kart tasarımı */
+
 .st-key-bilgi,
 .st-key-photo,
 .st-key-namebox,

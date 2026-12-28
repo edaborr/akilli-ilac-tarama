@@ -1,5 +1,6 @@
 
 import sys
+import re
 import shutil
 from pathlib import Path
 
@@ -18,6 +19,16 @@ else:
         "Tesseract bulunamadı. Lütfen Tesseract OCR kurulumunu kontrol edin."
     )
 
+def ocr_variants(image):
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    if max(gray.shape) < 1500:
+        gray = cv2.resize(gray, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    median = cv2.medianBlur(gray, 3)  # nokta gürültüsünü temizler
+    return [
+        (median, ""),
+        (median, "--psm 11"),  # dağınık yazıları arar
+        (cv2.rotate(median, cv2.ROTATE_180), "--psm 11"),  # ters kutular
+    ]
 
 def analyze_image(image_path: str | Path, drugs_df=None, threshold: float = 75.0) -> dict:
     path = Path(image_path)
@@ -65,16 +76,26 @@ def analyze_image(image_path: str | Path, drugs_df=None, threshold: float = 75.0
     # Okunan metni temizle
     clean_text = " ".join(raw_text.split())
 
-    # İlaç eşleştirme
-    result = match_drug(
-        clean_text,
-        drugs_df,
-        threshold=threshold
-    )
+        # Farklı okumaları dene, en iyi eşleşmeyi seç
+    texts = [clean_text, " ".join(original_text.split())]
+    for variant, config in ocr_variants(image):
+        text = pytesseract.image_to_string(variant, lang="tur+eng", config=config)
+        texts.append(" ".join(text.split()))
 
-    result["ocr_text"] = clean_text
+    best_key, result, best_text = None, None, ""
+    for text in texts:
+        candidate = match_drug(text, drugs_df, threshold=threshold)
+        name = candidate.get("drug_name")
+        full = bool(name) and re.search(
+            r"(?<!\w)" + re.escape(name) + r"(?!\w)", text, re.IGNORECASE
+        ) is not None
+        key = (full, candidate.get("score") or 0)
+        if best_key is None or key > best_key:
+            best_key, result, best_text = key, candidate, text
+
+    result["ocr_text"] = best_text
     result["original_ocr_text"] = " ".join(original_text.split())
-    result["processed_ocr_text"] = " ".join(raw_text.split())
+    result["processed_ocr_text"] = best_text
 
     return result
 
