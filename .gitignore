@@ -228,3 +228,5 @@ data/raw/*.jpeg
 data/raw/*.png
 data/ornek.db
 data/processed/*.jpg
+proje.zip
+data/filter_experiment/
