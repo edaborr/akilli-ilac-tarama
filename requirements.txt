@@ -6,3 +6,6 @@ rapidfuzz
 streamlit
 pytesseract
 plotly
+
+rapidocr
+onnxruntime
