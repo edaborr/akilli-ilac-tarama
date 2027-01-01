@@ -151,9 +151,13 @@ def analyze_image(image_path: str | Path, drugs_df=None, threshold: float = 75.0
     # Emin olunmayan sonuçta yanlış ilaç bilgisi gösterme
     if result["status"] != "matched":
         result["drug_name"] = None
+        result["score"] = 0.0
         result["active_ingredient"] = None
         result["usage_area"] = None
-        result["warnings"] = ["İlaç doğrulanamadı. Lütfen kutuyu kontrol edin."]
+        result["warnings"] = [
+            "İlaç doğrulanamadı. Lütfen kutuyu kontrol edin."
+        ]
+
         if missing_part:
             result["warnings"] = [
                 f"'{missing_part}' okundu ama ilacın tam adı görünmüyor. "

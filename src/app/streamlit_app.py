@@ -418,37 +418,18 @@ gecmis = st.session_state.setdefault(
 # =====================================================
 
 def guven(img):
+    """RapidOCR'ın okuduğu satırlardaki ortalama güven (0-100)."""
 
     try:
 
-        data = pytesseract.image_to_data(
+        from src.analyze import rapid_ocr
 
-            img,
-
-            lang="tur+eng",
-
-            timeout=30,
-
-            output_type=pytesseract.Output.DICT
-        )
-
-        puanlar = []
-
-        for puan, kelime in zip(
-            data["conf"],
-            data["text"]
-        ):
-
-            if kelime.strip() and 0 <= float(puan) <= 100:
-
-                puanlar.append(
-                    float(puan)
-                )
+        puanlar = rapid_ocr(img).scores
 
         if puanlar:
 
             return round(
-                float(np.mean(puanlar)),
+                float(np.mean(puanlar)) * 100,
                 1
             )
 
@@ -1073,7 +1054,7 @@ def goster(data):
 
         st.write(
             ":material/document_scanner: "
-            "**OCR güven skoru**"
+            "**OCR güven skoru (RapidOCR)**"
         )
 
         cubuk = go.Figure()
